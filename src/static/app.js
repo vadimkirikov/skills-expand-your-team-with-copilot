@@ -479,6 +479,12 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderActivityCard(name, details) {
     const activityCard = document.createElement("div");
     activityCard.className = "activity-card";
+    activityCard.id = `activity-${encodeURIComponent(name)}`;
+    const shareUrl = new URL(window.location.href);
+    shareUrl.hash = activityCard.id;
+    const shareText = `Check out ${name} at Mergington High School!`;
+    const encodedShareUrl = encodeURIComponent(shareUrl.toString());
+    const encodedShareText = encodeURIComponent(`${shareText} ${shareUrl}`);
 
     // Calculate spots and capacity
     const totalSpots = details.max_participants;
@@ -571,8 +577,41 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         `
         }
+        <div
+          class="activity-share-actions"
+          role="group"
+          aria-label="Share this activity"
+        >
+          <button class="activity-share-button" type="button">Share</button>
+          <a
+            class="social-share-button whatsapp-share"
+            href="https://wa.me/?text=${encodedShareText}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >WhatsApp</a>
+          <a
+            class="social-share-button facebook-share"
+            href="https://www.facebook.com/sharer/sharer.php?u=${encodedShareUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Facebook</a>
+          <a
+            class="social-share-button email-share"
+            href="mailto:?subject=${encodeURIComponent(shareText)}&body=${encodedShareText}"
+          >Email</a>
+          <button class="social-share-button copy-share-link" type="button">
+            Copy link
+          </button>
+        </div>
       </div>
     `;
+
+    activityCard
+      .querySelector(".activity-share-button")
+      .addEventListener("click", () => shareActivity(name, details, shareUrl));
+    activityCard
+      .querySelector(".copy-share-link")
+      .addEventListener("click", () => copyActivityLink(shareUrl.toString()));
 
     // Add click handlers for delete buttons
     const deleteButtons = activityCard.querySelectorAll(".delete-participant");
@@ -591,6 +630,72 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     activitiesList.appendChild(activityCard);
+  }
+
+  async function shareActivity(name, details, url) {
+    if (!navigator.share) {
+      await copyActivityLink(url.toString());
+      return;
+    }
+
+    try {
+      await navigator.share({
+        title: name,
+        text: details.description,
+        url: url.toString(),
+      });
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        showMessage(
+          "Unable to share this activity. Please try another option.",
+          "error"
+        );
+        console.error("Error sharing activity:", error);
+      }
+    }
+  }
+
+  async function copyActivityLink(url) {
+    let copied = false;
+    let clipboardError;
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      }
+    } catch (error) {
+      clipboardError = error;
+    }
+
+    if (!copied) {
+      try {
+        const textArea = document.createElement("textarea");
+        textArea.value = url;
+        textArea.setAttribute("readonly", "");
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        try {
+          textArea.select();
+          copied = document.execCommand("copy");
+        } finally {
+          textArea.remove();
+        }
+      } catch (error) {
+        clipboardError = error;
+      }
+    }
+
+    if (copied) {
+      showMessage("Activity link copied. Share it with a friend!", "success");
+    } else {
+      showMessage(
+        "Unable to copy the activity link. Please try another share option.",
+        "error"
+      );
+      console.error("Unable to copy activity link", clipboardError);
+    }
   }
 
   // Event listeners for search and filter

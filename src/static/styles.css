@@ -188,6 +188,57 @@ section h3 {
   padding-top: 10px;
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
+}
+
+.activity-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.social-share-button,
+.activity-share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.activity-share-button {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.social-share-button:hover,
+.social-share-button:focus-visible {
+  background-color: var(--primary-light);
+  border-color: var(--primary-light);
+  color: white;
+}
+
+.activity-share-button:hover,
+.activity-share-button:focus-visible {
+  background-color: var(--primary-light);
+  border-color: var(--primary-light);
+}
+
+.social-share-button:focus-visible,
+.activity-share-button:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
 }
 
 /* Activity Tag */
