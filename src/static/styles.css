@@ -32,6 +32,48 @@
   --info-light: #d1ecf1;
 }
 
+:root[data-theme="dark"] {
+  --primary: #536dfe;
+  --primary-light: #8497ff;
+  --primary-dark: #2a3eb1;
+  --primary-text: #ffffff;
+
+  --secondary: #ff9e40;
+  --secondary-light: #ffc170;
+  --secondary-dark: #c96e00;
+  --secondary-text: #1a1a1a;
+
+  --background: #121212;
+  --surface: #1e1e1e;
+  --text-primary: #f1f1f1;
+  --text-secondary: #b8b8b8;
+  --border: #3a3a3a;
+  --border-light: #303030;
+  --border-focus: #5a5a5a;
+
+  --success: #66bb6a;
+  --success-light: #263d28;
+  --warning: #ffb74d;
+  --warning-light: #4a3a20;
+  --error: #ef5350;
+  --error-light: #472323;
+  --info: #81d4fa;
+  --info-light: #263b43;
+}
+
+body,
+section,
+.sidebar-filters,
+.activity-card,
+.modal-content,
+.search-box input,
+.category-filter,
+.day-filter,
+.time-filter,
+.difficulty-filter {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -542,6 +584,8 @@ footer {
   border-right: none;
   border-radius: 20px 0 0 20px;
   font-size: 0.85rem;
+  background-color: var(--surface);
+  color: var(--text-primary);
   transition: all 0.3s ease;
 }
 
@@ -590,7 +634,8 @@ footer {
 
 .category-filters,
 .day-filters,
-.time-filters {
+.time-filters,
+.difficulty-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -598,7 +643,8 @@ footer {
 
 .category-filter,
 .day-filter,
-.time-filter {
+.time-filter,
+.difficulty-filter {
   background-color: var(--background);
   border: 1px solid var(--border);
   color: var(--text-primary);
@@ -611,7 +657,8 @@ footer {
 
 .category-filter.active,
 .day-filter.active,
-.time-filter.active {
+.time-filter.active,
+.difficulty-filter.active {
   background-color: var(--primary);
   color: white;
   border-color: var(--primary-dark);
@@ -619,7 +666,8 @@ footer {
 
 .category-filter:hover,
 .day-filter:hover,
-.time-filter:hover {
+.time-filter:hover,
+.difficulty-filter:hover {
   background-color: var(--primary-light);
   color: white;
 }
@@ -668,6 +716,9 @@ footer {
   position: absolute;
   top: 10px;
   right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 #user-status {
